@@ -3,197 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Joseph Lopez is a Computer Engineering student at Sacramento State building concurrent systems software in C.">
-  <meta name="theme-color" content="#0a0a0c">
-  <title>Joseph Lopez | Computer Engineering</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <meta name="description" content="Joseph Lopez is a Computer Engineering student at Sacramento State. View his coursework, systems project, and contact information.">
+  <meta name="theme-color" content="#eee8da">
+  <title>Joseph Lopez — Student Portfolio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Joseph Lopez, home">
-      <span class="prompt" aria-hidden="true">&gt;_</span>
-      <span>JL</span>
-    </a>
-    <nav aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="mailto:josephlopez3@csus.edu">Contact</a>
-    </nav>
-  </header>
+  <div class="page-shell">
+    <header class="masthead" id="top">
+      <div class="masthead-title">
+        <p class="kicker">Student portfolio / est. 2026</p>
+        <a href="#top">Joseph Lopez</a>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#work">Project</a>
+        <a href="mailto:josephlopez3@csus.edu">Email</a>
+        <a href="https://github.com/josephlopez3">GitHub ↗</a>
+      </nav>
+    </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer Engineering · CSUS</p>
-        <h1 id="hero-title">I build software where <span>correctness matters.</span></h1>
-        <p class="hero-intro">
-          I’m Joseph Lopez, a Computer Engineering student at Sacramento State graduating Winter 2028. I turn low-level constraints—threads, memory, and timing—into systems I can explain and verify.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/josephlopez3">GitHub <span aria-hidden="true">↗</span></a>
+    <main id="main">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="label">Hello, I’m</p>
+          <h1 id="intro-title">Joseph<br>Lopez.</h1>
+          <p class="lede">Computer Engineering student at California State University, Sacramento.</p>
         </div>
+
+        <aside class="student-card" aria-label="Student information">
+          <div class="card-stripe">STUDENT ID // PORTFOLIO</div>
+          <dl>
+            <div><dt>Program</dt><dd>B.S. Computer Engineering</dd></div>
+            <div><dt>School</dt><dd>Sacramento State</dd></div>
+            <div><dt>Graduation</dt><dd>Winter 2028</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:josephlopez3@csus.edu">josephlopez3@csus.edu</a></dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <div class="notice-bar" aria-label="Current work">
+        <span>Now documenting:</span>
+        <strong>Concurrent systems programming in C</strong>
+        <span class="notice-mark" aria-hidden="true">★</span>
       </div>
 
-      <aside class="terminal-card" aria-label="Profile summary">
-        <div class="terminal-bar">
-          <span></span><span></span><span></span>
-          <p>profile.sh</p>
-        </div>
-        <div class="terminal-body">
-          <p><span class="shell">$</span> whoami</p>
-          <p class="output">Joseph Lopez</p>
-          <p><span class="shell">$</span> cat education.txt</p>
-          <p class="output">B.S. Computer Engineering<br>CSUS · Winter 2028</p>
-          <p><span class="shell">$</span> current_build</p>
-          <p class="output accent">concurrent-fetch-cache</p>
-          <span class="cursor" aria-hidden="true"></span>
-        </div>
-      </aside>
-    </section>
-
-    <section class="project-section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="section-number">01 / FEATURED WORK</p>
-        <h2 id="work-title">Concurrent fetch-on-miss cache</h2>
-        <p>A multithreaded C cache that coordinates slow backing-store fetches without making unrelated clients wait.</p>
-      </div>
-
-      <div class="project-frame">
-        <div class="project-topline">
-          <div class="tech-list" aria-label="Technologies">
-            <span>C11</span>
-            <span>POSIX threads</span>
-            <span>Condition variables</span>
-            <span>GitHub Actions</span>
-          </div>
-          <a class="repo-link" href="https://github.com/josephlopez3/concurrent-fetch-cache">View repository <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="project-summary-grid">
-          <article>
-            <p class="card-label">The problem</p>
-            <h3>A cache miss should not freeze the cache.</h3>
-            <p>Backing-store I/O is slow. Holding one global lock during a fetch would block hits and unrelated misses. Fetching the same missing key in every thread would create a stampede.</p>
-          </article>
-          <article>
-            <p class="card-label">The result</p>
-            <h3>One fetch per key, with bounded parallelism.</h3>
-            <p>The first requester fetches. Same-key requesters share its result. Different keys can fetch concurrently up to a configurable limit, while existing cache hits continue.</p>
-          </article>
-        </div>
-
-        <div class="architecture" aria-labelledby="architecture-title">
-          <div class="subsection-heading">
-            <p class="card-label">Architecture</p>
-            <h3 id="architecture-title">Fast paths stay fast. Slow work runs unlocked.</h3>
-          </div>
-          <div class="flow" role="img" aria-label="Clients enter the cache coordinator. Hits return directly. Misses use an in-flight key record and fetch throttle before reaching the backing store. Results return to the cache and wake waiting clients.">
-            <div class="flow-node"><small>01</small><strong>Clients</strong><span>GET / PUT</span></div>
-            <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-node featured"><small>02</small><strong>Coordinator</strong><span>mutex + per-key state</span></div>
-            <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-node"><small>03</small><strong>Throttle</strong><span>bounded fetches</span></div>
-            <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-node"><small>04</small><strong>Backing store</strong><span>blocking I/O</span></div>
-          </div>
-          <div class="invariant">
-            <span class="invariant-mark" aria-hidden="true">!</span>
-            <p><strong>Core invariant:</strong> shared cache state changes under one mutex; blocking I/O never runs while that mutex is held.</p>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="section-tag">ABOUT.TXT</div>
+        <div class="section-copy">
+          <h2 id="about-title">A student learning how software behaves beneath the surface.</h2>
+          <div class="two-column-text">
+            <p>I’m studying Computer Engineering at Sacramento State and expect to graduate in Winter 2028. My coursework has introduced me to systems programming, concurrency, memory management, and the connection between hardware and software.</p>
+            <p>I like projects where I can trace what the system is doing, find where an assumption breaks, and prove a fix with repeatable tests. This page documents one of those projects in detail.</p>
           </div>
         </div>
+      </section>
 
-        <div class="details-grid">
-          <article class="detail-card">
-            <p class="card-label">Concurrency design</p>
-            <h3>Coalesce by key</h3>
-            <p>Each missing key receives an in-flight record and condition variable. Waiters inspect the recorded outcome only after the fetcher broadcasts completion.</p>
-          </article>
-          <article class="detail-card">
-            <p class="card-label">Memory safety</p>
-            <h3>Reference the shared result</h3>
-            <p>Reference counts keep completed in-flight records alive until every waiter has observed success, failure, rejection, or shutdown.</p>
-          </article>
-          <article class="detail-card">
-            <p class="card-label">Backpressure</p>
-            <h3>Bound concurrent I/O</h3>
-            <p>A separate condition variable limits active backing fetches while still allowing cache hits and per-key coordination to proceed.</p>
-          </article>
-        </div>
-
-        <div class="debug-story">
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="section-tag">PROJECT_01</div>
+        <div class="project-header">
           <div>
-            <p class="card-label">Debugging case study</p>
-            <h3>The code was concurrent—but the test exposed nondeterministic admission.</h3>
+            <p class="label">Operating Systems course project</p>
+            <h2 id="work-title">Concurrent Fetch-on-Miss Cache</h2>
           </div>
-          <div class="debug-copy">
-            <p>A CI trace expected a cached hit to finish while an 80 ms backing fetch was active. Under one valid scheduler interleaving, later hits repeatedly won the mutex before the earlier miss began, so all hits completed first.</p>
-            <p>I traced the numbered event log, separated dispatch order from lock-acquisition order, and added ordered request admission. Admission advances before slow I/O, preserving deterministic trace semantics while the backing fetch still runs unlocked. The previously failing concurrency test then passed in GitHub Actions.</p>
-            <a class="inline-link" href="https://github.com/josephlopez3/concurrent-fetch-cache/actions/runs/47921705145">Inspect the passing CI run <span aria-hidden="true">↗</span></a>
+          <div class="project-links">
+            <a href="https://github.com/josephlopez3/concurrent-fetch-cache">Source code ↗</a>
+            <a href="https://github.com/josephlopez3/concurrent-fetch-cache/actions/runs/47921705145">Passing tests ↗</a>
           </div>
         </div>
 
-        <div class="verification">
-          <div class="subsection-heading">
-            <p class="card-label">Verification</p>
-            <h3>Behavior is checked under pressure.</h3>
-          </div>
-          <ul class="check-list">
-            <li><span>✓</span> Same-key stampede prevention</li>
-            <li><span>✓</span> Parallel hits during slow fetches</li>
-            <li><span>✓</span> Fetch throttling and failures</li>
-            <li><span>✓</span> Eviction and shutdown behavior</li>
-            <li><span>✓</span> Multi-client stress workloads</li>
-            <li><span>✓</span> Automated Linux build and test</li>
+        <div class="project-summary">
+          <p class="project-number" aria-hidden="true">01</p>
+          <p>A multithreaded cache written in C. When data is missing, it fetches from a simulated backing store while keeping unrelated cache operations responsive.</p>
+        </div>
+
+        <div class="project-grid">
+          <article>
+            <h3>What I implemented</h3>
+            <ul>
+              <li>Shared synchronization state and cleanup</li>
+              <li>Thread-safe GET and PUT handlers</li>
+              <li>Same-key request coalescing</li>
+              <li>Bounded concurrent backing fetches</li>
+              <li>Shutdown and waiter notification</li>
+            </ul>
+          </article>
+
+          <article>
+            <h3>How it works</h3>
+            <p>One mutex protects shared cache state, but slow backing-store I/O runs without that mutex held. The first request for a missing key performs the fetch. Other requests for that key wait on a per-key condition variable and reuse the result.</p>
+          </article>
+
+          <article>
+            <h3>Main tradeoff</h3>
+            <p>A single state lock makes the allocator, index, and eviction invariants easier to reason about. It could limit CPU-side scaling, but releasing it around blocking I/O preserves the concurrency that matters most in this project.</p>
+          </article>
+
+          <article class="bug-card">
+            <h3>A bug I diagnosed</h3>
+            <p>A CI trace expected a cache hit to finish during a slow fetch. Under one scheduler interleaving, later hits repeatedly acquired the mutex before the earlier miss began, so every hit finished first.</p>
+            <p>I compared request sequence numbers with the event log and found that dispatch order did not guarantee admission order. I added ordered request admission, then advanced the turn before slow I/O. The trace became deterministic without serializing the fetch.</p>
+          </article>
+        </div>
+
+        <div class="test-strip">
+          <h3>How I verified it</h3>
+          <ul>
+            <li>Stampede prevention</li>
+            <li>Parallel hits</li>
+            <li>Fetch throttling</li>
+            <li>Failure handling</li>
+            <li>Eviction</li>
+            <li>Shutdown</li>
+            <li>Stress workloads</li>
           </ul>
         </div>
 
-        <div class="ownership">
-          <p class="card-label">Project boundary</p>
-          <p>This course project includes instructor-provided infrastructure: the driver, backing-store simulator, allocator, hash index, parser, tests, Makefile, header, and initial cache helpers. I implemented the student-designated synchronization state, lifecycle, request coalescing, fetch throttling, shutdown behavior, and GET/PUT handlers in <code>cache.c</code>.</p>
-          <a class="inline-link" href="https://github.com/josephlopez3/concurrent-fetch-cache/blob/main/ATTRIBUTION.md">Read the file-by-file attribution <span aria-hidden="true">↗</span></a>
+        <div class="attribution">
+          <h3>Starter-code attribution</h3>
+          <p>The instructor provided the driver, backing-store simulator, allocator, hash index, parser, tests, Makefile, header, and initial cache helpers. I implemented the student-designated synchronization state, lifecycle, request coalescing, fetch throttling, shutdown behavior, and GET/PUT handlers in <code>cache.c</code>.</p>
+          <a href="https://github.com/josephlopez3/concurrent-fetch-cache/blob/main/ATTRIBUTION.md">View the file-by-file boundary ↗</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="section-number">02 / ABOUT</p>
-        <h2 id="about-title">Learning by building beneath the abstraction.</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>I’m studying Computer Engineering at California State University, Sacramento, with an expected graduation in Winter 2028.</p>
-          <p>I’m drawn to projects that make invisible behavior observable: how threads coordinate, how memory is managed, and how a design proves it is correct under failure and load.</p>
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="section-tag">CONTACT</div>
+        <div>
+          <h2 id="contact-title">Thanks for stopping by.</h2>
+          <p>The best way to reach me is by email.</p>
+          <a class="contact-link" href="mailto:josephlopez3@csus.edu">josephlopez3@csus.edu</a>
         </div>
-        <dl class="profile-facts">
-          <div><dt>Degree</dt><dd>B.S. Computer Engineering</dd></div>
-          <div><dt>School</dt><dd>Sacramento State</dd></div>
-          <div><dt>Graduation</dt><dd>Winter 2028</dd></div>
-          <div><dt>Currently using</dt><dd>C · pthreads · Git</dd></div>
-        </dl>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section class="contact-section" aria-labelledby="contact-title">
-      <p class="section-number">03 / CONTACT</p>
-      <h2 id="contact-title">Let’s talk engineering.</h2>
-      <p>If you’d like to discuss my work, coursework, or an opportunity, email is the best way to reach me.</p>
-      <a class="email-link" href="mailto:josephlopez3@csus.edu">josephlopez3@csus.edu <span aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-
-  <footer>
-    <p>Designed and built by Joseph Lopez.</p>
-    <div>
-      <a href="https://github.com/josephlopez3">GitHub</a>
+    <footer>
+      <p>© 2026 Joseph Lopez</p>
+      <p>Built with plain HTML + CSS</p>
       <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
